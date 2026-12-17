@@ -1,0 +1,869 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Atlas del neofactor digital</title>
+<meta name="claude:search" content="Presentación de 7 diapositivas, en 3D, de una revisión sistemática de literatura sobre datos y capacidades de IA como neofactor digital en la teoría del comercio internacional: portada con búsqueda simulada, pregunta y objetivos, aplicación de la metodología (embudo de 1 352 a 51 documentos), hallazgos (nodos de autores que se funden), resultados (conteo de votos, cautelas, adopción, Colombia y panel propio), conclusiones, y referencias.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@300;400;500;600&display=swap">
+<style>
+/* Concepto: observatorio nocturno. Un lienzo 3D persistente de nodos (documentos) detrás de capas de texto y gráficos que avanzan por pasos. */
+:root{
+  --bg:#0A1019; --bg2:#111B2A; --ink:#E8E4DA; --mute:#93A0B3; --line:#26364C;
+  --teal:#62D6C4; --blue:#7FA6F2; --amb:#F0A25E; --warn:#E8806F;
+  --fd:'Fraunces',Georgia,serif; --fm:'IBM Plex Mono',ui-monospace,Menlo,monospace; --fb:'Public Sans',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 clamp(16px,1.25vw,20px)/1.5 var(--fb);overflow:hidden;
+  background-image:radial-gradient(1200px 700px at 70% 40%,#142238 0%,transparent 70%),radial-gradient(900px 600px at 10% 100%,#0F2230 0%,transparent 70%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));
+  font:500 12px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);z-index:5;pointer-events:none}
+.hud b{color:var(--teal);font-weight:500}
+.scene{position:absolute;inset:0;padding:clamp(64px,9vh,100px) max(16px,5vw) clamp(84px,12vh,120px);
+  padding-left:max(16px,5vw);padding-right:max(16px,5vw);
+  opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s;overflow-y:auto;overflow-x:hidden;z-index:2}
+.scene.active{opacity:1;visibility:visible}
+.col{max-width:min(520px,100%)}
+.scene.mid{display:flex;flex-direction:column}
+.scene.mid>:first-child{margin-top:auto}
+.scene.mid>:last-child{margin-bottom:auto}
+.eyebrow{font:500 12px/1.2 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 14px}
+h1,h2{font-family:var(--fd);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,78px);line-height:1.02}
+h2{font-size:clamp(28px,3.6vw,52px);line-height:1.06;margin-bottom:18px}
+h3{font:600 15px/1.3 var(--fm);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px;color:var(--ink)}
+p{margin:0 0 12px;text-wrap:pretty}
+.mute{color:var(--mute)}
+.mono{font-family:var(--fm)}
+.small{font-size:clamp(12px,.9vw,14px);color:var(--mute);line-height:1.45}
+em{font-style:normal;color:var(--amb)}
+strong{font-weight:500;color:var(--teal)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rs{opacity:0;transition:opacity .7s ease}
+.rv.on{opacity:1;transform:none}
+.rs.on{opacity:1}
+.stack{position:relative}
+.stack>.rv{position:absolute;left:0;top:0;right:0}
+.big{font:300 clamp(56px,8.5vw,128px)/.95 var(--fd);color:var(--teal);font-variant-numeric:tabular-nums;margin:6px 0 10px}
+.big small{font-size:.38em;color:var(--mute);margin-left:.15em}
+.pill{display:inline-block;border:1px solid var(--teal);color:var(--teal);border-radius:999px;padding:8px 18px;font:500 13px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.pill.a{border-color:var(--amb);color:var(--amb)}
+.caret::after{content:'▍';color:var(--teal);margin-left:2px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+/* intro */
+.intro-wrap{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.term{position:absolute;width:min(680px,100%);background:rgba(10,16,25,.86);border:1px solid var(--line);border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);transition:opacity .8s,transform .8s}
+.term.off{opacity:0;transform:scale(.96) translateY(-10px);pointer-events:none}
+.term-bar{display:flex;gap:7px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font:500 11px var(--fm);color:var(--mute);letter-spacing:.08em}
+.term-bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+.term-bar span{margin-left:8px}
+#termOut{margin:0;padding:16px 18px 20px;font:400 clamp(12px,1.05vw,15px)/1.7 var(--fm);color:var(--ink);white-space:pre-wrap;min-height:250px}
+#termOut .g{color:var(--teal)} #termOut .m{color:var(--mute)} #termOut .a{color:var(--amb)}
+.cover{position:absolute;max-width:min(980px,100%);text-align:left;transition:opacity 1s}
+.cover .by{font:500 13px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:26px}
+.cover .sub{font:300 clamp(18px,1.9vw,28px)/1.35 var(--fd);color:#C9C6BC;margin-top:20px;max-width:760px}
+/* cards, lists */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{border:1px solid var(--line);background:rgba(17,27,42,.72);border-radius:10px;padding:18px 20px;backdrop-filter:blur(4px)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0}
+.legend span{display:inline-flex;align-items:center;gap:8px;font:400 13px var(--fm)}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.cap h3{color:var(--teal)}
+.cap .au{font:400 12px/1.6 var(--fm);color:var(--mute);margin-top:8px}
+/* bars */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) 1fr 74px;align-items:center;gap:12px;font:400 13px var(--fm)}
+.bar .t{height:16px;background:rgba(147,160,179,.12);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar.o i{background:var(--amb)} .bar.b i{background:var(--blue)}
+.on .bar i{width:var(--w)}
+.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.donut{width:min(210px,50vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--teal) 0 0%,var(--blue) 0 0%,var(--amb) 0 0%,#3b4a60 0 100%);position:relative;transition:background 1.6s}
+.on .donut{background:conic-gradient(var(--teal) 0 55%,var(--blue) 55% 86%,var(--amb) 86% 95%,#3b4a60 95% 100%)}
+.donut::after{content:'';position:absolute;inset:26%;border-radius:50%;background:var(--bg)}
+/* forest */
+.forest{display:grid;gap:8px;font:400 clamp(11px,.9vw,13px) var(--fm)}
+.fr{display:grid;grid-template-columns:minmax(120px,1.35fr) 70px 2.4fr 58px 58px;gap:10px;align-items:center}
+.fr span:nth-child(2){white-space:nowrap}
+.fr.h{color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.fr .pc{opacity:0;transition:opacity .8s}.pc.on,.on .pc{opacity:1}
+.ft{position:relative;height:22px}
+.ft::before{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.ft .ci{position:absolute;top:50%;height:3px;margin-top:-1.5px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.on .ft .ci{transform:scaleX(1)}
+.ft .dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--ink);opacity:0;transition:opacity .6s .9s}
+.on .ft .dot{opacity:1}
+.ft .ref{position:absolute;top:-2px;bottom:-2px;width:0;border-left:1px dashed var(--amb);opacity:.8}
+/* slider */
+input[type=range]{width:100%;accent-color:var(--teal);margin:8px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--mute);padding:8px 16px;font:500 12px var(--fm);letter-spacing:.06em;cursor:pointer}
+.seg button.on{background:var(--teal);color:#06231f}
+.readout{font:300 clamp(30px,3.4vw,52px)/1 var(--fd);font-variant-numeric:tabular-nums}
+.chart{width:100%;height:auto;display:block}
+.chart text{font-family:var(--fm);fill:var(--mute)}
+/* map */
+.map text{font-family:var(--fm)}
+.mnode{cursor:pointer}
+.mnode rect{fill:rgba(17,27,42,.9);stroke:var(--line);stroke-width:1.2;transition:stroke .3s}
+.mnode:hover rect,.mnode.sel rect{stroke:var(--teal)}
+.mnode .tt{fill:var(--ink);font-size:15px;font-weight:500}
+.mnode .ss{fill:var(--mute);font-size:11.5px}
+.medge{stroke:var(--line);stroke-width:1.6;fill:none;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s ease}
+.medge.on{stroke-dashoffset:0;stroke:#3d5a78}
+.pchip circle{fill:var(--bg);stroke:var(--amb);stroke-width:1.6}
+.pchip text{fill:var(--amb);font-size:13px;font-weight:500}
+.pchip:hover circle,.pchip.sel circle{fill:var(--amb)}
+.pchip:hover text,.pchip.sel text{fill:#1d1205}
+.info{min-height:110px}
+/* dots */
+.dots{display:flex;flex-wrap:wrap;gap:3px;max-width:520px;margin:8px 0 14px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#34455c;display:inline-block;opacity:0;transform:scale(.4);transition:opacity .3s,transform .3s}
+.on .dots i,.dots.on i{opacity:1;transform:none}
+.dots i.hl{background:var(--amb);box-shadow:0 0 0 3px rgba(240,162,94,.25);width:9px;height:9px}
+.dots i.hl.t{background:var(--teal);box-shadow:0 0 0 3px rgba(98,214,196,.25)}
+/* lists */
+ul.ok,ul.no{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.ok li,ul.no li{padding-left:26px;position:relative}
+ul.ok li::before{content:'';position:absolute;left:0;top:.55em;width:12px;height:2px;background:var(--teal)}
+ul.no li::before{content:'';position:absolute;left:0;top:.38em;width:12px;height:12px;border:2px solid var(--amb);border-radius:50%}
+.numlist{display:grid;gap:14px;counter-reset:n}
+.numlist .it{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.numlist .it b{font:400 28px/1 var(--fd);color:var(--teal)}
+/* rb */
+.rbrow{display:grid;grid-template-columns:minmax(110px,1.1fr) 1.3fr 1.3fr;gap:14px;align-items:center;font:400 12.5px var(--fm);margin:7px 0}
+.rbrow.h{color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.rbrow .bar{grid-template-columns:1fr 70px;gap:8px}
+.rbrow.hl .lab{color:var(--amb)}
+.cover.gone{opacity:0!important;pointer-events:none}
+.qa{position:absolute;max-width:min(980px,100%)}
+.fx{font:400 clamp(30px,3.4vw,50px)/1.1 var(--fd);color:var(--teal);margin:6px 0 10px}
+.refs{columns:2 480px;column-gap:34px;font-size:clamp(11.5px,.92vw,14px);line-height:1.38;color:#C9C6BC}
+.refs p{margin:0 0 7px;break-inside:avoid;padding-left:1.4em;text-indent:-1.4em}
+.notes{position:fixed;left:max(16px,5vw);right:max(16px,5vw);bottom:74px;max-width:900px;z-index:6;background:rgba(10,16,25,.95);border:1px solid var(--teal);border-radius:10px;padding:12px 18px}
+.notes .nh{display:flex;justify-content:space-between;gap:12px;font:500 11px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.notes p{margin:0;font-size:clamp(14px,1.05vw,17px);line-height:1.45}
+.stack>.rv[style*="max-width"]{right:auto;width:100%}
+/* controls */
+.ctl{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;gap:14px;z-index:6;
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(transparent,rgba(10,16,25,.9) 55%)}
+.ctl button{background:rgba(17,27,42,.9);color:var(--ink);border:1px solid var(--line);border-radius:999px;height:42px;min-width:42px;padding:0 18px;font:500 13px var(--fm);cursor:pointer;letter-spacing:.06em}
+.ctl button:hover{border-color:var(--teal);color:var(--teal)}
+.ctl button:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ctl .nx{background:var(--teal);color:#06231f;border-color:var(--teal)}
+.ctl .nx:hover{color:#06231f;filter:brightness(1.08)}
+.prog{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:46vw}
+.prog i{height:6px;border-radius:3px;background:var(--line);width:18px;transition:background .3s,width .3s;cursor:pointer}
+.prog i.d{background:#3d5a78}.prog i.c{background:var(--teal);width:30px}
+.tip{position:fixed;z-index:7;pointer-events:none;max-width:290px;background:rgba(10,16,25,.95);border:1px solid var(--teal);border-radius:8px;padding:10px 12px;font:400 12px/1.45 var(--fm);opacity:0;transition:opacity .15s}
+.tip b{display:block;font:400 17px/1.2 var(--fd);color:var(--ink);margin-bottom:4px}
+.tip span{color:var(--mute)}
+.hint{font:400 12px var(--fm);color:var(--mute);letter-spacing:.08em;margin-top:22px}
+.right{margin-left:auto;width:min(760px,100%)}
+@media (max-width:820px){
+  .two{grid-template-columns:1fr!important}
+  .prog{display:none}
+  .ctl{justify-content:space-between}
+  .fr{grid-template-columns:1.2fr 40px 1.6fr 46px 46px;gap:6px}
+  .bar{grid-template-columns:90px 1fr 62px}
+  .stack>.rv{position:relative}
+  .stack>.rv:not(.on){display:none}
+  .scene{padding-top:58px}
+}
+@media (prefers-reduced-motion:reduce){.rv,.rs,.bar i,.ci{transition-duration:.01s!important}}
+
+.qgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;width:100%}
+.cons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cons .card{padding:14px 16px}
+.st{display:grid;gap:0;margin:10px 0 12px}
+.st .row{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .7s}
+.st .row.lit{opacity:.75}
+.st .row.cur{opacity:1}
+.st .n{font:300 clamp(34px,3.6vw,54px)/1 var(--fd);color:var(--teal);font-variant-numeric:tabular-nums;text-align:right}
+.qlg{transition:opacity .9s}
+.qlg:not(.lit){opacity:.25}
+.fcs{display:grid;gap:7px}#s-hallazgos{padding-bottom:92px}#s-votos{padding-top:56px;padding-bottom:78px}.pn #forestRows{gap:9px}
+.fc{padding:10px 14px;cursor:pointer;transition:opacity .6s,border-color .6s,background .6s}
+.fc h3{color:var(--mute);transition:color .6s;margin-bottom:5px}
+.fc .au{font:400 12px/1.5 var(--fm);color:var(--mute)}
+.fc:not(.cur):not(.seen){opacity:.55}
+.fc.seen{opacity:.85}
+.fc.cur{border-color:var(--teal);background:rgba(17,27,42,.92)}
+.fc.cur h3{color:var(--teal)}
+.rh{display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;margin-bottom:12px}
+.dash{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pn{padding:12px 16px}
+.pn h3{color:var(--teal);margin-bottom:4px;font-size:13px}
+.pn .small{margin:0 0 6px}
+.pn .readout{font-size:clamp(22px,2.2vw,32px)}
+.pn .forest{font-size:clamp(11px,.85vw,12.5px);gap:5px}
+.pn .fr{gap:8px;grid-template-columns:minmax(150px,1.5fr) 62px 2.2fr 56px 56px}.pn .fr.h span{white-space:nowrap}
+.pn .ft{height:17px}
+.pn #forestRows{display:grid;gap:5px}
+.pn input[type=range]{margin:2px 0}
+.bars.c{gap:5px}
+.bars.c .bar{grid-template-columns:150px 1fr 40px;gap:8px;font-size:12px}
+.bars.c .bar .t{height:11px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:8px}
+.chip{font:400 12px/1.35 var(--fm);color:var(--mute);border-left:2px solid var(--teal);padding-left:9px}
+.chip b{font:400 clamp(17px,1.5vw,22px)/1 var(--fd);color:var(--ink);margin-right:3px}
+.thx{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap;margin-bottom:10px}
+#s-refs .refs{columns:3 330px;column-gap:26px;font-size:clamp(10.5px,.8vw,12.5px);line-height:1.33}
+#s-refs .refs p{margin:0 0 5px}
+@media (max-width:820px){.qgrid,.dash,.cons{grid-template-columns:1fr}.chips{grid-template-columns:1fr}}
+</style>
+
+<canvas id="gl"></canvas>
+<div class="hud"><span>Atlas del neofactor digital <b>· revisión 2019–2026</b></span><span id="cnt">01 / 07</span></div>
+<div class="tip" id="tip"></div>
+<div class="notes" id="notes" hidden><div class="nh"><span id="nTitle"></span><span id="nTime"></span></div><p id="nBody"></p></div>
+
+<!-- 1 PORTADA -->
+<section class="scene" id="s-portada" data-id="portada">
+  <div class="intro-wrap">
+    <div class="term" id="term"><div class="term-bar"><i></i><i></i><i></i><span>búsqueda · 3 al 5 de diciembre de 2026</span></div><pre id="termOut"></pre></div>
+    <div class="cover" id="cover" style="opacity:0">
+      <p class="eyebrow">Teorías del Comercio Internacional · Universidad Nacional de Colombia</p>
+      <h1 id="coverT"></h1>
+      <p class="sub" id="coverS"></p>
+      <p class="by">Luis Guevara · revisión sistemática de literatura 2019–2026</p>
+      <p class="hint">Pulsa → o el botón Siguiente para avanzar</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PREGUNTA Y OBJETIVOS -->
+<section class="scene mid" id="s-pregunta" data-id="pregunta">
+  <div class="qgrid">
+    <div>
+      <p class="eyebrow rv">Pregunta de investigación</p>
+      <h2 class="rv" data-d="150" style="font-size:clamp(26px,3vw,44px)">¿Pueden los datos y las capacidades de IA tratarse como un neofactor digital cuya dotación relativa entre países explica la ventaja comparativa y el patrón de comercio?</h2>
+      <p class="rv mute" data-d="300" style="margin-bottom:18px">Según la teoría y la evidencia empírica.</p>
+      <div class="cons">
+        <div class="card rv" data-d="500"><h3 style="color:var(--teal)">Neofactor digital</h3><p class="small" style="margin:0">Acumulación, escasez relativa y movilidad limitada.</p></div>
+        <div class="card rv" data-d="700"><h3 style="color:var(--teal)">Ventaja comparativa</h3><p class="small" style="margin:0">Especialización sectorial predicha por la dotación relativa (HOV extendido).</p></div>
+        <div class="card rv" data-d="900"><h3 style="color:var(--teal)">Patrón de comercio</h3><p class="small" style="margin:0">Flujos consistentes con esa dotación.</p></div>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow rv" data-d="400">Objetivos</p>
+      <div class="numlist">
+        <div class="it rv" data-d="600"><b>1</b><p>Sintetizar la evidencia 2019–2026 para saber si el neofactor digital es una <strong>categoría analítica útil o una metáfora</strong>.</p></div>
+        <div class="it rv" data-d="900"><b>2</b><p>Poner a prueba el neofactor con cuatro condiciones: contribución productiva, diferencia frente a los factores clásicos, <strong>dotación medible entre países</strong> y relevancia para el patrón de comercio.</p></div>
+        <div class="it rv" data-d="1200"><b>3</b><p>Derivar del HOV <strong>cinco predicciones contrastables</strong> y valorar la evidencia por predicción, con una síntesis cuantitativa.</p></div>
+        <div class="it rv" data-d="1500"><b>4</b><p>Contrastar los hallazgos con el caso de <strong>Colombia</strong> y con un <strong>panel propio</strong> de 123 países.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 METODOLOGIA -->
+<section class="scene mid" id="s-metodo" data-id="metodo">
+  <div class="col" style="max-width:min(600px,100%)">
+    <p class="eyebrow rv">Aplicación de la metodología · García Molina y Chicaíza Becerra (2021)</p>
+    <h2 class="rv" data-d="150" style="font-size:clamp(26px,3vw,44px)">De 1 352 registros a 51 documentos</h2>
+    <div class="st rv" data-d="300">
+      <div class="row"><span class="n" data-count="1352">1 352</span><span>registros recuperados en JSTOR, ScienceDirect, Scopus y OpenAlex (3 al 5 de diciembre de 2026)</span></div>
+      <div class="row"><span class="n" data-count="991">991</span><span>registros únicos; <em>361 duplicados</em> eliminados por DOI y título</span></div>
+      <div class="row"><span class="n" data-count="89">89</span><span>a texto completo (25 núcleo y 64 complementarios) tras excluir 856 por título y resumen</span></div>
+      <div class="row"><span class="n" data-count="51">51</span><span>documentos en el corpus: <strong>23 de la búsqueda y 28 previos</strong></span></div>
+    </div>
+    <div class="qlg rv" id="qlg" data-d="400">
+      <div class="legend" style="margin:0 0 6px"><span><i style="background:var(--teal)"></i><b id="nA" style="font-weight:500"></b>&nbsp;calidad alta</span><span><i style="background:var(--blue)"></i><b id="nM" style="font-weight:500"></b>&nbsp;media</span><span><i style="background:var(--amb)"></i><b id="nB" style="font-weight:500"></b>&nbsp;baja</span></div>
+      <p class="small" style="margin:0">Siete ecuaciones booleanas (Anexo I). Exportación parcial de resultados y sin EconLit. Cribado y clasificación preliminares, con asistencia de IA, por confirmar con la lectura completa. Pasa el cursor por un nodo para ver qué aporta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 LO QUE SE ENCONTRO -->
+<section class="scene mid" id="s-hallazgos" data-id="hallazgos">
+  <div class="col" style="max-width:min(580px,100%)">
+    <p class="eyebrow rv">Lo que se encontró</p>
+    <h2 class="rv" data-d="150" style="font-size:clamp(26px,3vw,44px);margin-bottom:10px">Los textos se funden en cuatro hallazgos</h2>
+    <p class="small rv" data-d="300" style="margin-bottom:12px"><strong>Marco: HOV extendido, E = g(D, C).</strong> El dato en bruto no es la dotación; lo es la dotación efectiva: datos (D) y capacidades complementarias (C).</p>
+    <div class="fcs">
+      <div class="card fc rv" data-d="450" data-g="0"><h3>Fundamentos teóricos</h3><p class="small" style="color:var(--ink);margin:0 0 4px">El dato es no rival y vale según la escala y el conocimiento para usarlo; la automatización puede revertir los patrones del HOV.</p><div class="au">Jones y Tonetti · Corrado et al. · Goldfarb y Trefler · Antràs</div></div>
+      <div class="card fc rv" data-d="600" data-g="1"><h3>P1 · Capacidades y patrón de comercio</h3><p class="small" style="color:var(--ink);margin:0 0 4px">Más graduados STEM, internet y capital intangible se asocian con más exportaciones en industrias intensivas en IA, según cómo se mida la dotación.</p><div class="au">Bonfiglioli +0,27 log-puntos (IV) · Stöllinger y Guarascio 83 % · Menghrajani 90 %</div></div>
+      <div class="card fc rv" data-d="750" data-g="2"><h3>P3 · Costos de comerciar y servicios</h3><p class="small" style="color:var(--ink);margin:0 0 4px">La IA reduce el costo de comerciar y amplía las exportaciones de servicios, bajo ciertas condiciones.</p><div class="au">Brynjolfsson +10,9 % · Jakubik +31 % por desv. est. · Sun y Trefler +2,67 log-puntos (versión de trabajo NBER)</div></div>
+      <div class="card fc rv" data-d="900" data-g="3"><h3>P5 · Instituciones y gobernanza</h3><p class="small" style="color:var(--ink);margin:0 0 4px">La gobernanza de datos es la condición con evidencia comercial más directa; el efecto es mayor donde hay infraestructura y capital humano.</p><div class="au">Zheng y Wang · van der Marel y Ferracane · Gupta et al. · Peng · Chang et al.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 RESULTADOS -->
+<section class="scene" id="s-votos" data-id="votos">
+  <div class="rh"><p class="eyebrow rv" style="margin:0">Resultados</p><h2 class="rv" data-d="150" style="font-size:clamp(24px,2.5vw,36px);margin:0">Qué dicen los estudios, la adopción y el panel propio</h2></div>
+  <div class="dash">
+    <div class="card pn rv" data-d="300">
+      <h3>1 · Conteo de votos: 16 de 17 a favor</h3>
+      <p class="small">94 % (IC de Wilson 73 a 99); binomial exacta unilateral contra 50 %: p = 0,0001.</p>
+      <div class="forest"><div class="fr h"><span>Submuestra</span><span>a favor</span><span>% e IC 95 % (40 a 100)</span><span>p vs 50</span><span>p vs 75</span></div><div id="forestRows"></div></div>
+    </div>
+    <div class="card pn pe rv" data-d="500">
+      <h3>2 · Cautelas: 7 estudios nulos borran la significancia</h3>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div class="seg" role="group" aria-label="Referencia"><button id="b50" class="on" type="button">Contra 50 %</button><button id="b75" type="button">Contra 75 %</button></div>
+        <label for="kRange" class="small" style="margin:0">Estudios nulos sin publicar (k)</label>
+      </div>
+      <input id="kRange" type="range" min="0" max="12" value="0">
+      <div style="display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap;margin:2px 0 2px">
+        <div><div class="small">n total</div><div class="readout" id="rN">17</div></div>
+        <div><div class="small">valor p exacto</div><div class="readout" id="rP">0,0001</div></div>
+        <div><div class="small">al 5 %</div><div class="readout" id="rV" style="color:var(--teal)">significativo</div></div>
+      </div>
+      <svg id="pChart" class="chart" viewBox="0 0 560 152" role="img" aria-label="Valor p según k estudios nulos"></svg>
+    </div>
+    <div class="card pn rv" data-d="700">
+      <h3>3 · Adopta quien tiene escala; Colombia compra</h3>
+      <div class="bars c">
+        <div class="bar"><span>UE · Dinamarca</span><div class="t"><i style="--w:100%"></i></div><b>42,0</b></div>
+        <div class="bar b"><span>UE · promedio</span><div class="t"><i style="--w:48%"></i></div><b>20,0</b></div>
+        <div class="bar o"><span>UE · Rumanía</span><div class="t"><i style="--w:12%"></i></div><b>5,2</b></div>
+        <div class="bar b"><span>Alemania · peq.</span><div class="t"><i style="--w:55%"></i></div><b>23,1</b></div>
+        <div class="bar"><span>Alemania · grandes</span><div class="t"><i style="--w:100%"></i></div><b>57,0</b></div>
+        <div class="bar o"><span>Colombia · micro</span><div class="t"><i style="--w:6%"></i></div><b>2,7</b></div>
+        <div class="bar"><span>Colombia · grandes</span><div class="t"><i style="--w:36%"></i></div><b>20,7</b></div>
+      </div>
+      <div class="chips"><div class="chip"><b>4.º</b>/19 en el ILIA 2025</div><div class="chip"><b>55.º</b>/170 en UNCTAD</div><div class="chip"><b>6,1 %</b> de la manufactura usa IA: 4,4 compra, 2,2 desarrolla</div><div class="chip"><b>285,9</b> mil millones de USD en EE. UU. frente a <b>12,4</b> en China</div></div>
+      <p class="small" style="margin:6px 0 0">% de empresas que usan IA; fuentes y años distintos, descriptivo. Alemania según Syka (2026), preprint.</p>
+    </div>
+    <div class="card pn rv" data-d="900">
+      <h3>4 · Panel propio: 123 países, 2005 a 2024</h3>
+      <div class="two" style="gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div><p class="small" style="margin:0 0 2px">Internet (por 10 p. p.)</p><svg id="pcI" class="chart" viewBox="0 0 400 215"></svg></div>
+        <div><p class="small" style="margin:0 0 2px">DFRI (escala propia)</p><svg id="pcR" class="chart" viewBox="0 0 400 215"></svg></div>
+      </div>
+      <p class="small" style="margin:2px 0 4px">ln de publicaciones de IA (OECD.AI), n = 2 185; coeficiente ± 1,96 e. e.; MCO, EA, EF y PD. Mundlak p = 0,009: EF. *** p&lt;0,01 ** p&lt;0,05 * p&lt;0,10.</p>
+      <p style="margin:0;font-size:clamp(13px,1vw,15px);line-height:1.4"><strong>Lectura:</strong> con tendencia por país, internet cae a 0,029 (no significativo). DFRI tiene signo positivo y no es robusto: no hay evidencia de que restringir flujos de datos reduzca la investigación en IA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CONCLUSIONES -->
+<section class="scene mid" id="s-cierre" data-id="cierre">
+  <div class="col" style="max-width:min(700px,100%)">
+    <p class="eyebrow rv">Conclusiones</p>
+    <h2 class="rv" data-d="150" style="font-size:clamp(26px,3vw,44px);margin-bottom:14px">Respuesta parcialmente afirmativa: lo que se comporta como dotación son las capacidades</h2>
+    <div class="numlist" style="gap:9px">
+      <div class="it rv" data-d="400" style="grid-template-columns:34px 1fr"><b style="font-size:24px">1</b><p style="margin:0;font-size:clamp(14px,1.05vw,17px)"><strong>16 de 17</strong> estudios empíricos van en la dirección predicha; solo 3 tienen diseño causal.</p></div>
+      <div class="it rv" data-d="600" style="grid-template-columns:34px 1fr"><b style="font-size:24px">2</b><p style="margin:0;font-size:clamp(14px,1.05vw,17px)">La <strong>gobernanza de datos</strong>, la infraestructura y el capital humano condicionan la dotación efectiva.</p></div>
+      <div class="it rv" data-d="800" style="grid-template-columns:34px 1fr"><b style="font-size:24px">3</b><p style="margin:0;font-size:clamp(14px,1.05vw,17px)">La adopción se concentra en grandes empresas y países con escala; en Colombia es baja y comprada.</p></div>
+      <div class="it rv" data-d="1000" style="grid-template-columns:34px 1fr"><b style="font-size:24px">4</b><p style="margin:0;font-size:clamp(14px,1.05vw,17px)">No hay evidencia directa de que la <em>abundancia de datos</em> abarate la IA; mi panel tampoco la respalda.</p></div>
+    </div>
+    <div class="two" style="gap:12px;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="card rv" data-d="1300" style="padding:12px 16px"><h3 style="color:var(--teal)">Se puede afirmar</h3><ul class="ok small" style="gap:4px"><li>Las capacidades digitales se asocian con más exportaciones en industrias de IA.</li><li>La gobernanza condiciona la dotación efectiva.</li></ul></div>
+      <div class="card rv" data-d="1500" style="padding:12px 16px"><h3 style="color:var(--amb)">No se puede afirmar</h3><ul class="no small" style="gap:4px"><li>Causalidad: la evidencia es sobre todo asociativa.</li><li>Que los datos abaraten la IA: ningún estudio lo mide.</li></ul></div>
+    </div>
+    <p class="small rv" data-d="1700" style="margin-top:10px"><strong>Agenda:</strong> validez externa y medición, endogeneidad, adopción y costos, y heterogeneidad sectorial.</p>
+  </div>
+</section>
+
+<!-- 7 GRACIAS Y REFERENCIAS -->
+<section class="scene" id="s-refs" data-id="refs">
+  <div class="thx">
+    <h1 class="rv" style="font-size:clamp(44px,6vw,88px)">Gracias</h1>
+    <p class="rv" data-d="300" style="font:300 clamp(17px,1.7vw,26px)/1.3 var(--fd);color:#C9C6BC;margin:0">¿Preguntas? · Luis Guevara · Teorías del Comercio Internacional, UNAL</p>
+  </div>
+  <p class="eyebrow rv" data-d="400" style="margin-bottom:8px">Referencias</p>
+  <div class="refs rv" data-d="500">
+    <p>Bonfiglioli, A., Crinò, R., Filomena, M., y Gancia, G. (2025). Comparative advantage in AI-intensive industries: Evidence from US imports (CESifo Working Paper No. 11642). CESifo.</p>
+    <p>Brynjolfsson, E., Hui, X., y Liu, M. (2019). Does machine translation affect international trade? Evidence from a large digital platform. <i>Management Science, 65</i>(12), 5449–5460. https://doi.org/10.1287/mnsc.2019.3388</p>
+    <p>Chang, Q., Cong, L. W., Wang, L., y Zhang, L. (2023). Production, trade, and cross-border data flows (NBER Working Paper No. 31416). National Bureau of Economic Research.</p>
+    <p>Comisión Económica para América Latina y el Caribe y Centro Nacional de Inteligencia Artificial. (2025). <i>Índice Latinoamericano de Inteligencia Artificial (ILIA) 2025</i>. CEPAL.</p>
+    <p>Consejo Nacional de Política Económica y Social. (2025). <i>Política nacional de inteligencia artificial</i> (Documento CONPES 4144). DNP.</p>
+    <p>Corrado, C., Haskel, J., Iommi, M., y Jona-Lasinio, C. (2022). The value of data in digital-based business models (OECD Economics Department Working Papers No. 1723). OECD Publishing. https://doi.org/10.1787/d960a10c-en</p>
+    <p>Eurostat. (2025, 11 de diciembre). <i>20 % of EU enterprises use AI technologies</i> [Noticia]. Comisión Europea.</p>
+    <p>Fairlie Reinoso, A., Geldres Vásquez, E., y Figueroa Cornejo, A. (2026). Digitalization and export performance of digitally deliverable services: Evidence from Latin America and the Caribbean. <i>The Journal of International Trade &amp; Economic Development, 35</i>(7–8), 1533–1559. https://doi.org/10.1080/09638199.2026.2765211</p>
+    <p>García Molina, M., y Chicaíza Becerra, L. A. (2021). <i>¿Cómo realizar una revisión de literatura en economía?</i> (Documentos FCE-CID, 114). Universidad Nacional de Colombia.</p>
+    <p>Goldfarb, A., y Trefler, D. (2019). Artificial intelligence and international trade. En A. Agrawal, J. Gans y A. Goldfarb (Eds.), <i>The economics of artificial intelligence: An agenda</i> (pp. 463–492). University of Chicago Press.</p>
+    <p>Gupta, S., Ghosh, P., y Sridhar, V. (2022). Impact of data trade restrictions on IT services export: A cross-country analysis. <i>Telecommunications Policy, 46</i>(9), 102403. https://doi.org/10.1016/j.telpol.2022.102403</p>
+    <p>Herrera Giraldo, M. F., Gallego Acevedo, J. M., Gutiérrez Ramírez, L. H., Vargas, F., y Pereira, M. (2024). <i>La difusión de la inteligencia artificial en una economía emergente</i> (Nota Técnica del BID No. IDB-TN-3067). BID.</p>
+    <p>Instituto Universitario Europeo. (2025). <i>Data Flows Restrictivity Index (DFRI), 2005–2024</i> [Base de datos].</p>
+    <p>Jakubik, A., Rotunno, L., y Saini, A. (2025). Foresee the unseen: Evaluating the impact of artificial intelligence on international trade. <i>Journal of Policy Modeling, 47</i>(4), 842–861. https://doi.org/10.1016/j.jpolmod.2025.06.016</p>
+    <p>Jones, C. I., y Tonetti, C. (2020). Nonrivalry and the economics of data. <i>American Economic Review, 110</i>(9), 2819–2858. https://doi.org/10.1257/aer.20191330</p>
+    <p>Lin, K., y Wang, X. (2026). Marketization of data elements drives the cultivation of competitive advantages in export products. <i>PLOS ONE, 21</i>(2), 1–20. https://doi.org/10.1371/journal.pone.0342262</p>
+    <p>Menghrajani, N. H. (2026). <i>Comparative advantage in AI: Positioning the EU amongst its trade partners</i> [Tesis de maestría, Delft University of Technology].</p>
+    <p>OECD.AI. (2026). <i>Publicaciones de investigación en IA por país y año</i> [Base de datos construida con OpenAlex]. OCDE.</p>
+    <p>Peng, S. (2026). Building digital advantage through data connectivity. <i>International Review of Economics and Finance, 106</i>, 104880. https://doi.org/10.1016/j.iref.2025.104880</p>
+    <p>Song, L., Neopane, A., y Zhou, Y. (2026). Intangible capital, comparative advantage, and trade patterns. <i>International Economics, 187</i>, 100738. https://doi.org/10.1016/j.inteco.2026.100738</p>
+    <p>Stanford Institute for Human-Centered Artificial Intelligence. (2026). <i>The 2026 AI index report</i>, cap. 4. Stanford University.</p>
+    <p>Stöllinger, R., y Guarascio, D. (2023). Comparative advantages in the digital era: A Heckscher–Ohlin–Vanek approach. <i>International Economics, 175</i>, 63–89.</p>
+    <p>Sun, R., y Trefler, D. (2023). The impact of AI and cross-border data regulation on international trade in digital services (NBER Working Paper No. 31925). https://doi.org/10.3386/w31925</p>
+    <p>Syka, I. (2026). <i>Firm size and sector gaps in enterprise AI adoption</i> [Preprint sin revisión por pares]. Syka Ventures UG.</p>
+    <p>van der Marel, E., y Ferracane, M. F. (2021). Do data policy restrictions inhibit trade in services? <i>Review of World Economics, 157</i>(4), 727–776. https://doi.org/10.1007/s10290-021-00417-2</p>
+    <p>Zheng, X., y Wang, A. (2026). Institution-driven comparative advantage and digital trade. <i>The World Economy, 49</i>, 198–211. https://doi.org/10.1111/twec.70043</p>
+  </div>
+  <p class="small rv" data-d="600" style="margin-top:8px">Se omiten los demás documentos del corpus (51 en total); la lista completa está en el Anexo II del trabajo. Las fuentes de datos descriptivos y de la UNCTAD (2025) también figuran en el trabajo.</p>
+</section>
+
+<nav class="ctl" aria-label="Navegación">
+  <button id="bPrev" type="button" aria-label="Anterior">← Anterior</button>
+  <div class="prog" id="prog"></div>
+  <button id="bNotes" type="button" aria-label="Guion">Guion</button>
+  <button id="bNext" type="button" class="nx" aria-label="Siguiente">Siguiente →</button>
+</nav>
+
+<script>
+(function(){
+'use strict';
+var TAU=Math.PI*2, RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- datos ---------- */
+var D=[
+['jones','Jones y Tonetti (2020)','AD','Teoría',1,'A','Datos no rivales','A'],
+['carr19','Carrière-Swallow y Haksar (2019)','AC','FMI, doc. departamental',0,'M','Datos como insumo; factor móvil','A'],
+['carr21','Carrière-Swallow y Haksar (2021)','A','Ensayo (F&D)',0,'B','Gobernanza de datos','P5'],
+['haksar21','Haksar et al. (2021)','CD','FMI, nota de discusión',0,'M','Fragmentación de reglas','P5'],
+['corrado','Corrado et al. (2022)','A','OCDE, doc. de trabajo',0,'M','Datos como capital intangible','A'],
+['chang','Chang et al. (2023)','AC','NBER, doc. de trabajo',0,'M','Brecha de uso de datos y flujos','P5'],
+['wu','Wu y Wang (2024)','AD','Teoría',1,'M','Dato como factor estructural','A'],
+['goldfarb','Goldfarb y Trefler (2019)','AD','Capítulo de libro',1,'M','Escala y conocimiento de la IA','A'],
+['antras','Antràs (2025)','AD','Artículo de síntesis',1,'M','Datos e IA en la teoría','A'],
+['stoll','Stöllinger y Guarascio (2023)','B','Empírico',1,'A','HOV con tareas digitales','P1'],
+['bonf','Bonfiglioli et al. (2025)','BC','Empírico, doc. de trabajo',0,'A','STEM, internet y barreras','P1'],
+['song','Song et al. (2026)','BC','Empírico',1,'A','Capital intangible HOV','P1'],
+['menghr','Menghrajani (2026)','BD','Tesis de maestría',0,'M','Patentes de IA y HOV','P1'],
+['santar','Santarlasci et al. (2025)','B','Doc. de trabajo (arXiv)',0,'M','Panorama de patentes de IA','P1'],
+['lin','Lin y Wang (2026)','B','Empírico (DiD)',1,'A','Mercantilización de datos y exportaciones','P3'],
+['bryn','Brynjolfsson et al. (2019)','B','Empírico',1,'A','Traducción automática y comercio','P3'],
+['jakub','Jakubik et al. (2025)','B','Empírico',1,'A','Exposición a IA y exportaciones','P3'],
+['bastos','Bastos y Nayyar (2026)','B','Empírico, doc. de trabajo',0,'A','Adopción de IA y servicios','P3'],
+['sun','Sun y Trefler (2023)','BC','Empírico, doc. de trabajo',0,'A','IA, usuarios extranjeros y datos','P3'],
+['ferencz','Ferencz et al. (2022)','CD','OCDE, doc. de política',0,'M','IA, comercio y flujos de datos','P5'],
+['omc','OMC (2025)','D','Informe institucional',0,'M','Simulaciones de comercio e IA','X'],
+['frost','Frost et al. (2021)','C','Ensayo (F&D)',0,'B','Bienes públicos digitales','P5'],
+['duarte','Duarte (2021)','CD','Ensayo (F&D)',0,'B','Infraestructura en África','P5'],
+['garcia','Garcia-Macia y Goyal (2021)','CD','Ensayo (F&D)',0,'B','Fragmentación digital','P5'],
+['maurer','Maurer y Nelson (2021)','CD','Ensayo (F&D)',0,'B','Riesgo cibernético financiero','X'],
+['aggarwal','Aggarwal (2021)','CD','Ensayo (F&D)',0,'B','Sesgo algorítmico en crédito','X'],
+['acemoglu','Acemoglu (2021)','D','Ensayo (F&D)',0,'B','Automatización y empleo','X'],
+['cui','Cui (2025)','D','Análisis de contenido',0,'B','Efecto de la IA en el Sudeste Asiático','X'],
+['liboreiro','Liboreiro (2025)','BD','Empírico',1,'M','HOV multifactorial débil','P1'],
+['zimring','Zimring (2019)','B','Empírico (exp. natural)',1,'A','HOV con dotación exógena','P1'],
+['morrow','Morrow y Trefler (2022)','BA','Empírico y teoría',1,'A','Canales de las dotaciones','P1'],
+['doruk','Doruk (2026)','BC','Empírico (pymes)',1,'A','IA y exportaciones de pymes','P3'],
+['peng','Peng (2026)','BC','Empírico (China)',1,'M','Flujos de datos y capacidad de absorción','P5'],
+['gupta','Gupta et al. (2022)','C','Empírico',1,'A','Restricciones de datos y servicios TI','P5'],
+['vdm','van der Marel y Ferracane (2021)','C','Empírico',1,'A','Políticas de datos y servicios','P5'],
+['zheng','Zheng y Wang (2026)','BC','Empírico',1,'A','Marco legal digital como ventaja','P5'],
+['natan','Natanael (2025)','BC','Empírico (panel)',1,'A','Servicios digitales y capacidades','P3'],
+['ali','Ali et al. (2026)','BC','Empírico',1,'M','Habilidades sobre acceso','P5'],
+['chun','Chun et al. (2024)','BC','Empírico',1,'M','Especialización en IA y capacidades previas','P1'],
+['zhang','Zhang et al. (2025)','BC','Empírico',1,'M','Especialización tecnológica y servicios digitales','P3'],
+['fairlie','Fairlie Reinoso et al. (2026)','BC','Empírico (solo resumen)',1,'M','Efecto condicionado en ALC','P5'],
+['rivera','Rivera et al. (2025)','BC','Empírico (gravedad)',1,'M','Servicios digitales en ALC','P3'],
+['bid','BID et al. (2026)','C','Informe institucional',0,'M','Comercio digital en ALC','X'],
+['hallward','Hallward-Driemeier y Nayyar (2019)','BD','Empírico',1,'A','Robots, IED y umbral','P3'],
+['hidalgo','Hidalgo y Micco (2024)','B','Empírico',1,'A','Computarización y offshoring','P3'],
+['ide','Ide y Talamàs (2026)','AD','Teoría',1,'A','IA y exportaciones de servicios','A'],
+['hazari','Hazari et al. (2025)','AD','Teoría',1,'M','Automatización y reversión del HOV','A'],
+['liu','Liu (2024)','AD','Teoría y simulación',1,'A','IA generativa y especialización','A'],
+['eldridge','Eldridge y Nisar (2026)','AD','Teoría, preprint',0,'B','Erosión de la ventaja laboral','A'],
+['kim','Kim et al. (2024)','A','Teoría',1,'M','Capital de IA y trabajo tecnológico','A'],
+['durand','Durand y Milberg (2020)','AC','Economía política',1,'M','Intangibles y rentas en cadenas globales','A']
+];
+var VOTE=['bonf','stoll','song','menghr','bryn','jakub','bastos','sun','lin','zheng','natan','chun','zhang','doruk','ali','fairlie','hallward'];
+var CAUSAL=['bonf','bryn','lin'];
+var EJE={A:'Fundamentos teóricos',B:'Evidencia HOV y comercio',C:'Mecanismos',D:'Límites'};
+var NIV={A:[98,214,196],M:[127,166,242],B:[240,162,94]};
+var NIVN={A:'alta',M:'media',B:'baja'};
+
+/* ---------- utilidades ---------- */
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var rnd=rng(20261210);
+function fib(i,n,R){var y=1-(i+.5)*2/n,r=Math.sqrt(Math.max(0,1-y*y)),th=i*2.399963;return[Math.cos(th)*r*R,y*R,Math.sin(th)*r*R]}
+function fmt(n,d){var q=n.toFixed(d||0).split('.');q[0]=q[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u202F');return q.join(',')}
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+
+/* ---------- puntos 3D ---------- */
+var cv=$('#gl'),ctx=cv.getContext('2d'),W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(window.devicePixelRatio||1,1.75);W=window.innerWidth;H=window.innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)}
+window.addEventListener('resize',resize);resize();
+var P=[];
+function mk(o){var p={side:1,x:0,y:0,z:0,tx:0,ty:0,tz:0,a:0,ta:0,r:3,tr:3,c:[127,166,242],tc:[127,166,242],lab:'',lo:0,tlo:0,ring:0,doc:null,hub:false,big:false};for(var k in o)p[k]=o[k];P.push(p);return p}
+var docs=D.map(function(d,i){var q=fib(i,D.length,330);return mk({x:q[0],y:q[1],z:q[2],tx:q[0],ty:q[1],tz:q[2],r:4.2,tr:4.2,lab:d[1],doc:{id:d[0],name:d[1],eje:d[2],tipo:d[3],par:d[4],niv:d[5],ap:d[6],g:d[7]},c:NIV[d[5]].slice(),tc:NIV[d[5]].slice()})});
+var byId={};docs.forEach(function(p){byId[p.doc.id]=p});
+var anon=[];for(var i=0;i<1352;i++){var u=fib(i,1352,1);var s=Math.cbrt(rnd());anon.push(mk({x:u[0]*430*s,y:u[1]*430*s,z:u[2]*430*s,r:2.3,tr:2.3,u:u,s:s,c:[127,166,242],tc:[127,166,242]}))}
+function hub(label,big){return mk({hub:true,big:big,lab:label,r:big?13:9,tr:big?13:9,c:[232,228,218],tc:[232,228,218],lo:0,tlo:0})}
+var hubE={A:hub('A · Fundamentos'),B:hub('B · Evidencia HOV y comercio'),C:hub('C · Mecanismos'),D:hub('D · Límites')};
+var hubG={A:hub('Fundamentos teóricos'),P1:hub('P1 · Capacidades y patrón'),P3:hub('P3 · Costos y servicios'),P5:hub('P5 · Instituciones'),X:hub('Contexto y límites')};
+var hubV=hub('Parcialmente afirmativa',true);
+var edges=[];
+var cam={rx:-.22,ry:.4,cx:.5,cy:.5,cyT:.5,cxT:.5,zoom:1,zoomT:1,auto:1,autoT:1,spin:0.1,flat:false,F:1100};
+var allHubs=[].concat(Object.keys(hubE).map(function(k){return hubE[k]}),Object.keys(hubG).map(function(k){return hubG[k]}),[hubV]);
+
+function setT(p,x,y,z,a,c,lo,r){p.tx=x;p.ty=y;p.tz=z;p.ta=a;if(c)p.tc=c;if(lo!=null)p.tlo=lo;if(r)p.tr=r}
+function hideAll(){anon.forEach(function(p){p.ta=0});allHubs.forEach(function(h){h.ta=0;h.tlo=0});edges=[]}
+function docsSphere(R,a,lo,colorByNivel){docs.forEach(function(p,i){var q=fib(i,docs.length,R);setT(p,q[0],q[1],q[2],a,colorByNivel?NIV[p.doc.niv].slice():[98,214,196],lo,4.2);p.ring=0})}
+function jit(i,R){var q=fib((i*37)%101,101,1);return[q[0]*R*(.55+.45*((i*13%7)/7)),q[1]*R*(.55+.45*((i*13%7)/7)),q[2]*R*(.55+.45*((i*13%7)/7))]}
+
+/* ---------- escenas (canvas) ---------- */
+function applyBG(){hideAll();docsSphere(360,.22,0,true);cam.cxT=.5;cam.zoomT=1;cam.autoT=1}
+var intro={t0:0,done:false,act:false};
+function applyIntro(){
+  hideAll();cam.cxT=.5;cam.zoomT=1;cam.autoT=1;
+  docs.forEach(function(p,i){
+    if(intro.done){var q=fib(i,docs.length,400);setT(p,q[0],q[1],q[2],.6,[98,214,196],.2,4.2);return}
+    var f=fib((i*7)%docs.length,docs.length,1700);p.x=f[0];p.y=f[1];p.z=f[2];p.a=0;p.ta=0;p.lo=0;p.tlo=0;p.act=false;
+  });
+}
+function applyFunnel(st){
+  var Rk=[430,380,200,0,0],al=[1352,991,89,0,0];
+  cam.cxT=.67;cam.zoomT=Math.min(1,W/1500);cam.autoT=1;
+  allHubs.forEach(function(h){h.ta=0;h.tlo=0});edges=[];
+  anon.forEach(function(p,i){
+    var live=i<al[st];
+    if(live){var R=Rk[st]||0;setT(p,p.u[0]*R*p.s,p.u[1]*R*p.s,p.u[2]*R*p.s,st===0?.72:st===1?.82:.95,st>=2?[98,214,196]:[127,166,242],null,st>=2?3.4:2.3)}
+    else{var Rp=Rk[Math.max(0,Math.min(2,st-1))]||200;setT(p,p.u[0]*Rp*1.9,p.u[1]*Rp*1.9,p.u[2]*Rp*1.9,0,null,null,1.2)}
+  });
+  docs.forEach(function(p,i){
+    if(st>=3){var q=fib(i,docs.length,255);setT(p,q[0],q[1],q[2],1,st===3?[98,214,196]:NIV[p.doc.niv].slice(),st===3?.5:0,4.8)}
+    else{setT(p,0,0,0,0,null,0,3)}
+  });
+}
+function applyCorpus(st){
+  hideAll();cam.cxT=.64;cam.zoomT=Math.min(1,W/1500);cam.autoT=1;
+  var cen={A:[-215,-125,60],B:[205,-135,-60],C:[-170,150,-60],D:[195,150,60]},cnt={A:14,B:24,C:10,D:3};
+  docs.forEach(function(p,i){
+    var col=st===0?[98,214,196]:NIV[p.doc.niv].slice();
+    if(st<2){var q=fib(i,docs.length,300);setT(p,q[0],q[1],q[2],.95,col,.65,4.6)}
+    else{var e=p.doc.eje[0],c=cen[e],j=jit(i,24+9*Math.sqrt(cnt[e]));setT(p,c[0]+j[0],c[1]+j[1],c[2]+j[2],1,col,0,4.6)}
+  });
+  Object.keys(hubE).forEach(function(k){var h=hubE[k];if(st===2){setT(h,cen[k][0],cen[k][1],cen[k][2],1,[232,228,218],1)}else{setT(h,0,0,0,0,null,0)}});
+  edges=[];
+  if(st===2)docs.forEach(function(p){edges.push([p,hubE[p.doc.eje[0]],.22])});
+}
+var GH={A:[-160,-125],P1:[0,-215],P3:[135,-95],P5:[75,125]};
+var GORD=['A','P1','P3','P5'];
+var GM={};GORD.forEach(function(g){GM[g]=docs.filter(function(p){return p.doc.g===g})});
+function applyGroups(st){
+  hideAll();cam.cxT=.70;cam.zoomT=.92*Math.min(1,W/1500);
+  var merged=Math.min(st,4);
+  cam.autoT=st===0?1:0;cam.flat=st>=1&&st<5;
+  docs.forEach(function(p){p.side=1;p.ring=0});
+  if(st===0){docsSphere(330,.9,.5,true);edges=[];return}
+  if(st>=5){docs.forEach(function(p,i){var j=jit(i,82);setT(p,j[0],j[1],j[2],1,[98,214,196],0,4.4)});setT(hubV,0,0,0,1,[98,214,196],1,13);return}
+  docs.forEach(function(p,i){var q=fib(i,docs.length,430);setT(p,q[0],q[1],q[2],.16,NIV[p.doc.niv].slice(),0,3.4)});
+  GORD.forEach(function(g,gi){
+    var h=GH[g],hb=hubG[g];
+    if(gi<merged){
+      setT(hb,h[0],h[1],0,1,[232,228,218],1);
+      var cur=gi===merged-1,n=GM[g].length;
+      GM[g].forEach(function(p,k){
+        var ang=k/n*TAU-Math.PI/2,c=Math.cos(ang),sn=Math.sin(ang),r=cur?96*(k%2?1.45:1):42;
+        setT(p,h[0]+c*r,h[1]+sn*r*.85,0,1,NIV[p.doc.niv].slice(),cur?1:0,cur?5.2:4);
+        p.side=(g==='A')?1:(c<-.15?-1:1);edges.push([p,hb,.28]);
+      });
+    }else{setT(hb,h[0],h[1],0,0,null,0)}
+  });
+}
+function applyVotes(st){
+  hideAll();cam.cxT=.23;cam.cyT=.6;cam.zoomT=.92;cam.autoT=st>=1?0:1;cam.flat=st>=1;
+  var fav=VOTE.filter(function(id){return id!=='fairlie'});
+  docs.forEach(function(p,i){
+    var vi=VOTE.indexOf(p.doc.id);
+    if(vi<0){var q=fib(i,docs.length,480);setT(p,q[0],q[1],q[2],.07,[127,166,242],0,3);p.ring=0;return}
+    p.ring=CAUSAL.indexOf(p.doc.id)>=0?1:0;
+    if(st===0){var q2=fib(vi,17,200);setT(p,q2[0],q2[1],q2[2],1,[98,214,196],.9,6)}
+    else{
+      if(p.doc.id==='fairlie'){setT(p,-30,185,0,1,[240,162,94],1,8)}
+      else{var k=fav.indexOf(p.doc.id),cx=k%4,cy=Math.floor(k/4);setT(p,(cx-1.5)*100-30,(cy-1.5)*76-10,0,1,[98,214,196],0,7)}
+    }
+  });
+  edges=[];
+}
+function applyConv(st){
+  hideAll();cam.cxT=.8;cam.zoomT=.72;cam.autoT=1;
+  docs.forEach(function(p,i){var j=jit(i,150+st*6);setT(p,j[0],j[1],j[2],st===2?.2:.6+st*.15,NIV[p.doc.niv].slice(),.0,4.2)});
+  setT(hubV,0,0,0,st===2?.3:1,[98,214,196],st===2?0:1,13);edges=[];
+  if(st<2)docs.forEach(function(p){edges.push([p,hubV,.14])});
+}
+var SC=[
+ {id:'portada',steps:1,apply:applyIntro},
+ {id:'pregunta',steps:1,apply:applyPregunta},
+ {id:'metodo',steps:1,apply:function(){applyFunnel(0)},play:playMetodo},
+ {id:'hallazgos',steps:1,apply:function(){applyGroups(0)},play:playHall},
+ {id:'votos',steps:1,apply:applyDash,play:playRes},
+ {id:'cierre',steps:1,apply:function(){applyConv(0)},play:playCierre},
+ {id:'refs',steps:1,apply:applyDash}
+];
+SC.forEach(function(s){s.el=$('#s-'+s.id)});
+
+/* ---------- render ---------- */
+var drag=null,hover=null,last=performance.now(),tNow=0;
+function proj(p){
+  var cy=Math.cos(cam.ry),sy=Math.sin(cam.ry),cx=Math.cos(cam.rx),sx=Math.sin(cam.rx);
+  var x1=p.x*cy+p.z*sy,z1=-p.x*sy+p.z*cy,y1=p.y*cx-z1*sx,z2=p.y*sx+z1*cx;
+  var s=cam.F/(cam.F+z2+0*1)*cam.zoom;p.sx=cam.cx*W+x1*s;p.sy=cam.cy*H+y1*s;p.sz=z2;p.ss=s;
+}
+function lerpC(a,b,k){a[0]+=(b[0]-a[0])*k;a[1]+=(b[1]-a[1])*k;a[2]+=(b[2]-a[2])*k}
+function frame(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;tNow+=dt;
+  var kp=1-Math.exp(-dt*(RM?30:2.6)),ka=1-Math.exp(-dt*(RM?30:3.4));
+  cam.cx+=(cam.cxT-cam.cx)*(1-Math.exp(-dt*3));cam.cy+=(cam.cyT-cam.cy)*(1-Math.exp(-dt*3));cam.zoom+=(cam.zoomT-cam.zoom)*(1-Math.exp(-dt*3));
+  cam.auto+=(cam.autoT-cam.auto)*(1-Math.exp(-dt*3));
+  if(!drag&&!RM){cam.ry+=dt*cam.spin*cam.auto}
+  if(cam.flat&&!drag){cam.ry+=(0-cam.ry)*(1-Math.exp(-dt*2.5));cam.rx+=(-.12-cam.rx)*(1-Math.exp(-dt*2.5))}
+  if(!cam.flat&&!drag&&Math.abs(cam.rx+.22)>.001){cam.rx+=(-.22-cam.rx)*(1-Math.exp(-dt*1.2))}
+  /* intro: los textos llegan desde fuera */
+  if(curScene===0&&!intro.done&&intro.act){var it=(now-intro.t0)/1000;docs.forEach(function(p,i){if(!p.act&&it>1.3+i*.075){p.act=true;var q=fib(i,docs.length,400);setT(p,q[0],q[1],q[2],.62,[98,214,196],.55,4.2)}})}
+  ctx.clearRect(0,0,W,H);
+  var vis=[];
+  for(var i=0;i<P.length;i++){var p=P[i];
+    p.x+=(p.tx-p.x)*kp;p.y+=(p.ty-p.y)*kp;p.z+=(p.tz-p.z)*kp;p.a+=(p.ta-p.a)*ka;p.r+=(p.tr-p.r)*kp;p.lo+=(p.tlo-p.lo)*ka;lerpC(p.c,p.tc,ka);
+    if(p.a>.012){proj(p);vis.push(p)}
+  }
+  /* aristas */
+  ctx.lineWidth=1;
+  for(var e=0;e<edges.length;e++){var ed=edges[e],a=ed[0],b=ed[1];var al=ed[2]*Math.min(a.a,b.a);if(al<.01)continue;
+    ctx.strokeStyle='rgba(127,166,242,'+al.toFixed(3)+')';ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke()}
+  /* anónimos primero (sin ordenar) */
+  for(var j=0;j<vis.length;j++){var q=vis[j];if(q.doc||q.hub)continue;
+    var depth=Math.max(.25,Math.min(1,1.25-(q.sz+500)/1400));
+    ctx.fillStyle='rgba('+(q.c[0]|0)+','+(q.c[1]|0)+','+(q.c[2]|0)+','+(q.a*depth).toFixed(3)+')';
+    var rr=Math.max(.6,q.r*q.ss);ctx.fillRect(q.sx-rr/2,q.sy-rr/2,rr,rr)}
+  var vs=vis.filter(function(q){return q.doc||q.hub}).sort(function(a,b){return b.sz-a.sz});
+  hover=null;var best=18;
+  for(var m=0;m<vs.length;m++){var d=vs[m];
+    var dep=Math.max(.3,Math.min(1,1.2-(d.sz+450)/1300));var al2=d.a*dep;
+    var rad=Math.max(2,d.r*d.ss);var col=(d.c[0]|0)+','+(d.c[1]|0)+','+(d.c[2]|0);
+    var gl=ctx.createRadialGradient(d.sx,d.sy,0,d.sx,d.sy,rad*(d.hub?5:4));
+    gl.addColorStop(0,'rgba('+col+','+(al2*.5).toFixed(3)+')');gl.addColorStop(1,'rgba('+col+',0)');
+    ctx.fillStyle=gl;ctx.beginPath();ctx.arc(d.sx,d.sy,rad*(d.hub?5:4),0,TAU);ctx.fill();
+    ctx.fillStyle='rgba('+col+','+al2.toFixed(3)+')';ctx.beginPath();ctx.arc(d.sx,d.sy,rad,0,TAU);ctx.fill();
+    if(d.ring){ctx.strokeStyle='rgba(232,228,218,'+(al2*.9).toFixed(3)+')';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(d.sx,d.sy,rad+5,0,TAU);ctx.stroke()}
+    if(d.lo>.02&&d.lab){
+      var la=d.lo*dep*d.a;ctx.textBaseline='middle';
+      if(d.hub){ctx.font=(d.big?'400 22px ':'400 17px ')+'Fraunces,Georgia,serif';ctx.fillStyle='rgba(232,228,218,'+la.toFixed(3)+')';ctx.textAlign='center';ctx.fillText(d.lab,d.sx,d.sy-(d.big?150*d.ss:rad+16))}
+      else{ctx.font='400 '+Math.round(11+2*d.ss)+'px "IBM Plex Mono",monospace';ctx.fillStyle='rgba(232,228,218,'+la.toFixed(3)+')';if(d.side<0){ctx.textAlign='right';ctx.fillText(d.lab,d.sx-rad-7,d.sy)}else{ctx.textAlign='left';ctx.fillText(d.lab,d.sx+rad+7,d.sy)}}
+    }
+    if(d.doc&&d.ta>.4&&!drag&&mouse){var dx=d.sx-mouse.x,dy=d.sy-mouse.y,dd=Math.sqrt(dx*dx+dy*dy);if(dd<best){best=dd;hover=d}}
+  }
+  var tip=$('#tip');
+  if(hover&&mouse){var dd2=hover.doc;tip.innerHTML='<b>'+dd2.name+'</b>'+dd2.ap+'<br><span>'+dd2.tipo+' · calidad '+NIVN[dd2.niv]+' · '+(dd2.par?'con revisión por pares':'sin revisión por pares')+' · eje '+dd2.eje.split('').join(', ')+'</span>';
+    tip.style.left=Math.min(W-300,mouse.x+16)+'px';tip.style.top=Math.max(50,mouse.y-10)+'px';tip.style.opacity=1}
+  else tip.style.opacity=0;
+  requestAnimationFrame(frame);
+}
+
+/* ---------- entrada ---------- */
+var mouse=null;
+document.addEventListener('pointermove',function(e){
+  mouse={x:e.clientX,y:e.clientY};
+  if(drag&&e.pointerType!=='touch'){cam.ry+=(e.clientX-drag.x)*.006;cam.rx=Math.max(-1.2,Math.min(1.2,cam.rx+(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;drag.moved=true}
+});
+document.addEventListener('pointerdown',function(e){
+  if(e.target.closest('.pe,button,input,label,a'))return;
+  drag={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,moved:false,touch:e.pointerType==='touch'};
+});
+document.addEventListener('pointerup',function(e){
+  if(!drag)return;var d=drag;drag=null;
+  if(d.touch){var dx=e.clientX-d.sx,dy=e.clientY-d.sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){dx<0?next():prev()}}
+});
+document.addEventListener('pointerleave',function(){mouse=null});
+document.addEventListener('keydown',function(e){
+  if(e.target&&e.target.tagName==='INPUT')return;
+  if(e.target&&e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '||e.key==='Enter'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key==='Home'){go(0,0)}
+  else if(e.key==='End'){go(SC.length-1,0)}
+});
+$('#bNext').addEventListener('click',next);$('#bPrev').addEventListener('click',prev);
+
+/* ---------- pasos y navegación ---------- */
+var curScene=-1,curStep=0,seenCount={};
+function countUp(el){
+  var to=parseFloat(el.getAttribute('data-count')),dec=parseInt(el.getAttribute('data-dec')||'0',10),t0=performance.now(),dur=RM?10:1300;
+  (function tick(n){var k=Math.min(1,(n-t0)/dur);k=1-Math.pow(1-k,3);el.textContent=fmt(to*k,dec);if(k<1)requestAnimationFrame(tick);else el.textContent=fmt(to,dec)})(t0);
+}
+function typeEl(el){
+  if(el._t){clearTimeout(el._t)}
+  var full=el.getAttribute('data-full'),i=0;el.textContent='';el.classList.add('caret');
+  (function s(){i+=1;el.textContent=full.slice(0,i);if(i<full.length)el._t=setTimeout(s,RM?1:24);else{el.classList.remove('caret')}})();
+}
+function renderStep(sc,st){
+  $$('.rv,.rs,.medge,.pchip,.pc',sc.el).forEach(function(el){
+    var at=el.getAttribute('data-at'),s=parseInt(el.getAttribute('data-s')||'0',10);
+    var un=el.getAttribute('data-until'),on=(at!==null)?(parseInt(at,10)===st):(st>=s&&(un===null||st<=parseInt(un,10)));
+    var was=el.classList.contains('on');
+    if(el.hasAttribute('data-d'))el.style.transitionDelay=on?(RM?0:el.getAttribute('data-d'))+'ms':'0ms';
+    el.classList.toggle('on',on);
+    if(on&&!was){
+      $$('[data-count]',el).forEach(function(c){if(!c.closest('.st'))countUp(c)});
+      if(el.hasAttribute('data-count')&&!el.closest('.st'))countUp(el);
+    }
+  });
+}
+function setHash(id){try{history.replaceState(null,'','#'+id)}catch(e){}}
+function build(){
+  var pr=$('#prog');pr.innerHTML='';
+  SC.forEach(function(s,i){var d=document.createElement('i');d.title=s.id;d.addEventListener('click',function(){go(i,0)});pr.appendChild(d)});
+}
+function paint(){
+  $$('#prog i').forEach(function(d,i){d.className=i===curScene?'c':(i<curScene?'d':'')});
+  $('#cnt').textContent=String(curScene+1).padStart(2,'0')+' / '+SC.length;
+}
+function go(si,st){
+  si=Math.max(0,Math.min(SC.length-1,si));var sc=SC[si];
+  var changed=si!==curScene;
+  clearT();
+  if(changed){SC.forEach(function(s,i){s.el.classList.toggle('active',i===si);if(i!==si)$$('.rv,.rs,.pc',s.el).forEach(function(e){e.classList.remove('on')})});curScene=si;sc.el.scrollTop=0;setHash(sc.id);
+    if(si===0&&!intro.done&&!intro.started){intro.started=true;applyIntro();runIntro()}}
+  curStep=0;
+  cam.flat=false;cam.cyT=.5;docs.forEach(function(p){p.side=1});
+  if(!(si===0&&!intro.done))sc.apply(0);
+  renderStep(sc,0);paint();afterGo(sc,0);
+  if(sc.play&&!(si===0&&!intro.done))sc.play();
+}
+function next(){
+  if(!clk)clk=Date.now();
+  if(curScene===0&&!intro.done){skipIntro();return}
+  var sc=SC[curScene];
+  if(curStep<sc.steps-1)go(curScene,curStep+1);else if(curScene<SC.length-1)go(curScene+1,0);
+}
+function prev(){
+  var sc=SC[curScene];
+  if(curStep>0)go(curScene,curStep-1);else if(curScene>0)go(curScene-1,SC[curScene-1].steps-1);
+}
+
+
+var NOTES={
+ portada:'0:00 a 0:50 · Saluda, di tu nombre y el curso. La búsqueda de la pantalla es la real (3 al 5 de diciembre). Título y método (García Molina y Chicaíza Becerra, 2021) en una frase.',
+ pregunta:'0:50 a 2:30 · Lee la pregunta. Tres construcciones: neofactor, ventaja comparativa, patrón de comercio. Cuatro objetivos: síntesis, cuatro condiciones, cinco predicciones, Colombia y panel.',
+ metodo:'2:30 a 4:50 · 1 352 → 991 → 89 → 51 (el embudo corre solo, unos 10 s). Menciona 23 de la búsqueda y 28 previos; calidad 20 alta, 22 media, 9 baja. Declara la asistencia de IA y la cobertura parcial.',
+ hallazgos:'4:50 a 7:40 · E = g(D, C). Los nodos se funden solos por grupo; toca una tarjeta para volver a un grupo. Fundamentos, P1, P3 (Sun y Trefler: versión de trabajo NBER), P5.',
+ votos:'7:40 a 10:50 · Cuadro 1: 16/17, p = 0,0001. Cuadro 2: con 7 nulos se pierde (el deslizador corre solo). Cuadro 3: adopción y Colombia. Cuadro 4: panel, mide publicaciones, no costos.',
+ cierre:'10:50 a 12:30 · Cuatro conclusiones, lo que se puede y no se puede afirmar, y la agenda en una frase.',
+ refs:'12:30 a 12:50 · Agradece y deja esta diapositiva visible durante las preguntas.'
+};
+var TITLES={portada:'1 · Portada',pregunta:'2 · Pregunta y objetivos',metodo:'3 · Aplicación de la metodología',hallazgos:'4 · Lo que se encontró',votos:'5 · Resultados',cierre:'6 · Conclusiones',refs:'7 · Gracias y referencias'};
+var clk=null;
+function mmss(n){n=Math.max(0,Math.floor(n));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
+function showNotes(){var sc=SC[curScene];if(!sc)return;$('#nTitle').textContent=TITLES[sc.id];$('#nBody').textContent=NOTES[sc.id]||''}
+function tickClock(){$('#nTime').textContent='⏱ '+mmss(clk?(Date.now()-clk)/1000:0)+' de 12:50'}
+setInterval(function(){if(!$('#notes').hidden)tickClock()},500);
+function toggleNotes(){var n=$('#notes');n.hidden=!n.hidden;if(!n.hidden){showNotes();tickClock()}}
+$('#bNotes').addEventListener('click',toggleNotes);
+document.addEventListener('keydown',function(e){if(e.key==='n'||e.key==='N'){if(e.target&&e.target.tagName==='INPUT')return;toggleNotes()}});
+function afterGo(sc,st){
+  
+  if(!$('#notes').hidden)showNotes();
+}
+/* ---------- intro ---------- */
+var introTok=0;
+function typeTo(el,text,ms,tok){return new Promise(function(res){var i=0;el.textContent='';(function s(){if(tok!==introTok)return res(false);i++;el.textContent=text.slice(0,i);if(i<text.length)setTimeout(s,ms);else res(true)})()})}
+var TITLE='Datos y capacidades de IA como neofactor digital';
+var SUB='Una revisión sistemática de la ventaja comparativa y el patrón de comercio, 2019–2026';
+async function runIntro(){
+  var tok=++introTok,out=$('#termOut'),term=$('#term'),cover=$('#cover');
+  intro.act=true;intro.t0=performance.now();
+  out.innerHTML='';
+  function line(h){out.innerHTML+=h+'\n'}
+  var q=document.createElement('span');out.appendChild(q);
+  var ok=await typeTo(q,'> buscar  datos · IA · ventaja comparativa · patrón de comercio',RM?1:26,tok);if(!ok)return;
+  out.innerHTML='<span class="g">> buscar  datos · IA · ventaja comparativa · patrón de comercio</span>\n';
+  var L=['<span class="m">  JSTOR            </span>1 619 registros','<span class="m">  ScienceDirect      </span>347','<span class="m">  Scopus             </span>529','<span class="m">  OpenAlex           </span>307','',
+    '<span class="m">  recuperados para cribado </span><span class="g">1 352</span>','<span class="m">  únicos sin duplicados    </span><span class="g">991</span>','<span class="m">  texto completo           </span><span class="g">89</span>','<span class="m">  corpus de la síntesis    </span><span class="a">51 documentos</span>'];
+  for(var i=0;i<L.length;i++){await sleep(RM?5:i<4?420:560);if(tok!==introTok)return;line(L[i])}
+  await sleep(RM?5:1500);if(tok!==introTok)return;
+  term.classList.add('off');
+  await sleep(RM?5:700);if(tok!==introTok)return;
+  cover.style.opacity=1;docs.forEach(function(d){d.tlo=.2});
+  var t=$('#coverT'),s=$('#coverS');t.classList.add('caret');
+  ok=await typeTo(t,TITLE,RM?1:42,tok);if(!ok)return;t.classList.remove('caret');
+  await typeTo(s,SUB,RM?1:16,tok);
+  intro.done=true;
+}
+function skipIntro(){
+  introTok++;intro.done=true;intro.act=false;
+  $('#term').classList.add('off');$('#cover').style.opacity=1;
+  $('#coverT').textContent=TITLE;$('#coverS').textContent=SUB;$('#coverT').classList.remove('caret');
+  docs.forEach(function(p,i){var q=fib(i,docs.length,400);setT(p,q[0],q[1],q[2],.62,[98,214,196],.2,4.2)});
+}
+
+/* ---------- contenido generado ---------- */
+(function(){
+  var c={A:0,M:0,B:0};D.forEach(function(d){c[d[5]]++});
+  $('#nA').textContent=c.A;$('#nM').textContent=c.M;$('#nB').textContent=c.B;
+  /* forest */
+  var rows=[['Todos los estudios',17,16,94,73,99,'0,0001','0,050'],['Con revisión por pares',13,12,92,67,99,'0,002','0,127'],['Nivel alto de calidad',12,12,100,76,100,'0,0002','0,032'],['Diseño causal',3,3,100,44,100,'0,125','0,422'],['Muestra OCDE o UE',4,4,100,51,100,'0,062','0,316'],['Muestra global u otra',13,12,92,67,99,'0,002','0,127']];
+  var sc=function(v){return ((v-40)/60*100)};
+  $('#forestRows').innerHTML=rows.map(function(r){
+    return '<div class="fr"><span>'+r[0]+'</span><span>'+r[2]+' de '+r[1]+'</span><div class="ft"><i class="ref" style="left:'+sc(50)+'%"></i><i class="ref" style="left:'+sc(75)+'%;border-color:var(--blue)"></i><i class="ci" style="left:'+sc(r[4])+'%;width:'+(sc(r[5])-sc(r[4]))+'%"></i><i class="dot" style="left:'+sc(r[3])+'%"></i></div><span class="pc">'+r[6]+'</span><span class="pc">'+r[7]+'</span></div>'}).join('')+
+    '<p class="small" style="margin-top:2px;white-space:nowrap"><span style="color:var(--amb)">┆</span> 50 % &nbsp; <span style="color:var(--blue)">┆</span> 75 %: referencia que supone sesgo de publicación</p>';
+  /* colombia dots */
+  function dots(id,n,hl){var h='';for(var i=1;i<=n;i++)h+='<i'+(i===hl?' class="hl'+(n<30?' t':'')+'"':'')+' style="transition-delay:'+(i*(n>40?5:40))+'ms"></i>';$(id).innerHTML=h}
+  
+  /* coef plots */
+  function plot(id,rows,min,max){
+    var svg=$(id),X=function(v){return 110+(v-min)/(max-min)*270};var h='';
+    h+='<line x1="'+X(0)+'" x2="'+X(0)+'" y1="8" y2="192" stroke="#3d5a78" stroke-dasharray="3 4"/>';
+    rows.forEach(function(r,i){var y=34+i*42,lo=r[1]-1.96*r[2],hi=r[1]+1.96*r[2];
+      h+='<g class="rs" data-s="0" style="transition-delay:'+(i*350)+'ms"><text x="0" y="'+(y+4)+'" font-size="18">'+r[0]+'</text><line x1="'+X(lo)+'" x2="'+X(hi)+'" y1="'+y+'" y2="'+y+'" stroke="'+(r[3]?'#62D6C4':'#F0A25E')+'" stroke-width="3"/><circle cx="'+X(r[1])+'" cy="'+y+'" r="6" fill="#E8E4DA"/><text x="'+X(r[1])+'" y="'+(y-12)+'" font-size="18" text-anchor="middle" style="fill:#E8E4DA">'+fmt(r[1],3)+r[3]+'</text></g>'});
+    h+='<text x="'+X(0)+'" y="208" font-size="14" text-anchor="middle">0</text>';
+    svg.innerHTML=h;
+  }
+  plot('#pcI',[['MCO',.452,.054,'***'],['EA',.159,.031,'***'],['EF',.126,.033,'***'],['PD',.034,.035,'']],-.05,.55);
+  plot('#pcR',[['MCO',4.155,.833,'***'],['EA',.845,.303,'***'],['EF',.782,.316,'**'],['PD',.252,.147,'*']],-.5,5.5);
+  /* cautelas */
+  var mode=.5;
+  function C(n,k){var r=1;for(var i=1;i<=k;i++)r=r*(n-k+i)/i;return r}
+  function tail(n,k,p){var s=0;for(var i=k;i<=n;i++)s+=C(n,i)*Math.pow(p,i)*Math.pow(1-p,n-i);return s}
+  function pv(k){return tail(17+k,16,mode)}
+  function pfmt(p){return p<.001?fmt(p,4):fmt(p,3)}
+  function drawP(k){
+    var h='',B=118,T=10,y=function(p){var lo=-4.2,hi=Math.log10(.6);return B-(Math.log10(Math.max(p,1e-4))-lo)/(hi-lo)*(B-T)};
+    for(var i=0;i<=12;i++){var p=pv(i),x=28+i*39,yy=y(p),sig=p<.05;
+      h+='<rect x="'+x+'" y="'+yy+'" width="28" height="'+(B-yy)+'" rx="2" fill="'+(sig?'#62D6C4':'#F0A25E')+'" opacity="'+(i===k?1:.38)+'"/><text x="'+(x+14)+'" y="'+(B+16)+'" font-size="12" text-anchor="middle" style="fill:'+(i===k?'#E8E4DA':'#93A0B3')+'">'+i+'</text>'}
+    h+='<line x1="20" x2="550" y1="'+y(.05)+'" y2="'+y(.05)+'" stroke="#E8E4DA" stroke-dasharray="4 4"/><text x="548" y="'+(y(.05)-5)+'" font-size="12" text-anchor="end" style="fill:#E8E4DA">0,05</text>';
+    h+='<text x="20" y="10" font-size="11">p (escala log)</text><text x="548" y="'+(B+32)+'" font-size="11" text-anchor="end">k estudios nulos</text>';
+    $('#pChart').innerHTML=h;
+  }
+  function upd(){var k=parseInt($('#kRange').value,10),p=pv(k);$('#rN').textContent=17+k;$('#rP').textContent=pfmt(p);var v=$('#rV');v.textContent=p<.05?'significativo':'no significativo';v.style.color=p<.05?'var(--teal)':'var(--amb)';drawP(k)}
+  $('#kRange').addEventListener('input',upd);
+  $('#b50').addEventListener('click',function(){mode=.5;$('#b50').classList.add('on');$('#b75').classList.remove('on');upd()});
+  $('#b75').addEventListener('click',function(){mode=.75;$('#b75').classList.add('on');$('#b50').classList.remove('on');upd()});
+  upd();
+  window.__upd=upd;window.__p=function(k,m){return tail(17+k,16,m)};
+})();
+
+
+/* ---------- animaciones automáticas por diapositiva ---------- */
+var timers=[];function after(ms,fn){timers.push(setTimeout(fn,ms))}function clearT(){timers.forEach(clearTimeout);timers=[]}
+function applyPregunta(){hideAll();docsSphere(390,.17,0,true);cam.cxT=.5;cam.zoomT=1;cam.autoT=1}
+function applyDash(){hideAll();docsSphere(420,.1,0,true);cam.cxT=.5;cam.zoomT=1;cam.autoT=1}
+function playMetodo(){
+  var rows=$$('#s-metodo .st .row'),ql=$('#qlg');
+  rows.forEach(function(r){r.classList.remove('lit','cur')});ql.classList.remove('lit');
+  [0,2600,5200,7800].forEach(function(t,i){after(t+(i?0:600),function(){applyFunnel(i);rows.forEach(function(r,j){r.classList.toggle('lit',j<=i);r.classList.toggle('cur',j===i)});countUp($('.n',rows[i]))})});
+  after(10800,function(){applyFunnel(4);rows[3].classList.remove('cur');rows[3].classList.add('lit');ql.classList.add('lit')});
+}
+function setGroup(i){applyGroups(i+1);$$('#s-hallazgos .fc').forEach(function(c,j){c.classList.toggle('cur',j===i);c.classList.toggle('seen',j<i)})}
+function playHall(){
+  $$('#s-hallazgos .fc').forEach(function(c){c.classList.remove('cur','seen')});
+  [1400,4400,7400,10400].forEach(function(t,i){after(t,function(){setGroup(i)})});
+}
+var userK=false;
+function playRes(){
+  userK=false;$('#kRange').value=0;window.__upd();
+  var k=0;after(2600,function step(){if(userK)return;$('#kRange').value=k;window.__upd();if(k<7){k++;after(600,step)}});
+}
+function playCierre(){after(2600,function(){applyConv(1)})}
+['kRange','b50','b75'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('pointerdown',function(){userK=true});el.addEventListener('input',function(){userK=true})});
+$$('#s-hallazgos .fc').forEach(function(c,j){c.addEventListener('click',function(){clearT();setGroup(j)})});
+build();
+window.__go=function(id,st){var i=SC.map(function(s){return s.id}).indexOf(id);if(i===0)skipIntro();go(i,st||0)};
+var h0=(location.hash||'').slice(1),i0=SC.map(function(s){return s.id}).indexOf(h0);
+requestAnimationFrame(frame);
+if(i0>0){intro.done=true;intro.started=true;applyIntro();$('#term').classList.add('off');$('#cover').style.opacity=1;$('#coverT').textContent=TITLE;$('#coverS').textContent=SUB;go(i0,0)}
+else go(0,0);
+})();
+</script>
+
+</body></html>
